@@ -12,6 +12,7 @@ import { LootMerchantAppT20 } from "./features/loot-merchant.js";
 import { registerTokenVitalsSettings, TokenVitalsHudT20 } from "./features/token-vitals.js";
 import { registerTokenQuickActionsSettings, TokenQuickActionsT20 } from "./features/token-quick-actions.js";
 import { registerTokenVisionSettings, TokenVisionT20 } from "./features/token-vision.js";
+import { registerPlayerVisibilitySettings } from "./features/player-visibility.js";
 import { initSheetUxEnhancers } from "./features/sheet-ux-enhancers.js";
 import { initArtonUiTheme } from "./features/arton-ui-theme.js";
 import { CharacterWizardT20 } from "./wizard/character-wizard.js";
@@ -34,6 +35,14 @@ Hooks.once("init", () => {
   registerTokenVitalsSettings();
   registerTokenQuickActionsSettings();
   registerTokenVisionSettings();
+  registerPlayerVisibilitySettings({
+    onChange: () => {
+      T20CompendiumIndex.invalidate();
+      if (CompendiumBrowserT20._instance?.rendered) {
+        CompendiumBrowserT20._instance.render({ force: true });
+      }
+    }
+  });
   registerCheckPromptAndEnricher();
 
   foundry.applications.handlebars.loadTemplates([
@@ -45,7 +54,8 @@ Hooks.once("init", () => {
     `modules/${MODULE_ID}/templates/apps/party-sheet.hbs`,
     `modules/${MODULE_ID}/templates/apps/forge-modal.hbs`,
     `modules/${MODULE_ID}/templates/apps/loot-merchant.hbs`,
-    `modules/${MODULE_ID}/templates/apps/character-wizard.hbs`
+    `modules/${MODULE_ID}/templates/apps/character-wizard.hbs`,
+    `modules/${MODULE_ID}/templates/apps/player-visibility-config.hbs`
   ]);
 });
 

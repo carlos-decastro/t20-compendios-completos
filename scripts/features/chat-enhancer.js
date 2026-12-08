@@ -1,4 +1,5 @@
 import { buildRollMetadataSnapshot } from "./roll-metadata.js";
+import { getNpcRollPrivacy, getPlayerVisibilityConfig } from "./player-visibility.js";
 
 const MODULE_ID = "t20-compendios-completos";
 
@@ -53,7 +54,7 @@ function decorateChatMessageHeader(message, root) {
   senderEl.prepend(avatar);
 }
 
-function renderPf2eRollMetadata(message, root) {
+function renderPf2eRollMetadata(message, root, { hideModifiers = false } = {}) {
   const rollMeta = message?.getFlag?.(MODULE_ID, "rollMeta");
   if (!rollMeta) return;
 
@@ -103,12 +104,32 @@ function renderPf2eRollMetadata(message, root) {
       else diceRoll.prepend(subWrap.firstElementChild);
     }
 
-    if (entry.modifiers?.length && !diceRoll.querySelector(".t20pf2e-chat-modifiers")) {
+    if (!hideModifiers && entry.modifiers?.length && !diceRoll.querySelector(".t20pf2e-chat-modifiers")) {
       const modWrap = document.createElement("div");
       modWrap.innerHTML = buildModifiersHtml(entry.modifiers);
       if (formulaEl) formulaEl.before(modWrap.firstElementChild);
       else diceRoll.prepend(modWrap.firstElementChild);
     }
+  });
+}
+
+function isNpcSpeakerMessage(message) {
+  const speakerActor =
+    ChatMessage.getSpeakerActor?.(message?.speaker) ||
+    game.actors?.get?.(message?.speaker?.actor) ||
+    null;
+  return speakerActor?.type === "npc";
+}
+
+function applyNpcRollPrivacyToDom(root, privacy) {
+  if (!privacy?.hideFormula) return;
+  root.querySelectorAll(".dice-tooltip").forEach((el) => el.remove());
+  root.querySelectorAll(".dice-formula").forEach((el) => {
+    el.textContent = "Rolagem oculta";
+    el.classList.add("t20pf2e-hidden-formula");
+  });
+  root.querySelectorAll(".dice-roll, .dice-total").forEach((el) => {
+    el.style.cursor = "default";
   });
 }
 
@@ -238,7 +259,14 @@ export function initChatEnhancer() {
       }
     }
 
-    renderPf2eRollMetadata(message, root);
+    const npcPrivacy = getNpcRollPrivacy(getPlayerVisibilityConfig(), {
+      isGM: Boolean(game.user?.isGM),
+      isNpc: isNpcSpeakerMessage(message)
+    });
+
+    renderPf2eRollMetadata(message, root, { hideModifiers: npcPrivacy.hideModifiers });
+    applyNpcRollPrivacyToDom(root, npcPrivacy);
+    if (npcPrivacy.hideOutcomes) return;
 
     const targets = message.getFlag(MODULE_ID, "targets");
     if (!Array.isArray(targets) || !targets.length) return;

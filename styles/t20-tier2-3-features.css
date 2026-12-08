@@ -2457,6 +2457,227 @@
   border-top: 1px solid rgba(153, 27, 27, 0.45);
 }
 
+/* ==========================================================================
+   Player Visibility & Compendium Ownership Config Modal
+   ========================================================================== */
+
+.t20pf2e-visibility-config .window-content {
+  padding: 0;
+  background: #f6efe2;
+  color: #2b1f17;
+}
+
+.t20pf2e-vis-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 620px;
+}
+
+.t20pf2e-vis-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.t20pf2e-vis-section {
+  background: #fdf9f1;
+  border: 1px solid #d5c7ab;
+  border-radius: 7px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.t20pf2e-vis-title {
+  margin: 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e3d6bc;
+  font-size: 13px;
+  font-weight: 800;
+  color: #7d1b1b;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.t20pf2e-vis-hint {
+  margin: 0;
+  font-size: 11.5px;
+  color: #5c4b3b;
+  line-height: 1.35;
+}
+
+.t20pf2e-vis-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.t20pf2e-vis-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #2b1f17;
+}
+
+.t20pf2e-vis-field select {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #c9b99d;
+  border-radius: 5px;
+  background: #fffdf8;
+  color: #2b1f17;
+  font-size: 12px;
+}
+
+.t20pf2e-vis-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2b1f17;
+  cursor: pointer;
+}
+
+.t20pf2e-vis-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.t20pf2e-vis-cat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid #d5c7ab;
+  border-radius: 5px;
+  background: #f7f0e2;
+  color: #2b1f17;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.t20pf2e-vis-cat-item i {
+  color: #7d1b1b;
+  width: 14px;
+  text-align: center;
+}
+
+.t20pf2e-vis-pack-table {
+  border: 1px solid #d5c7ab;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #fffdf8;
+}
+
+.t20pf2e-vis-pack-head,
+.t20pf2e-vis-pack-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 165px 82px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+}
+
+.t20pf2e-vis-pack-head {
+  background: #ede2ce;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #5c432b;
+}
+
+.t20pf2e-vis-pack-head .is-center {
+  text-align: center;
+}
+
+.t20pf2e-vis-pack-row {
+  border-top: 1px solid #ece2cf;
+  font-size: 12px;
+}
+
+.t20pf2e-vis-pack-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.t20pf2e-vis-pack-meta strong {
+  color: #2b1f17;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.t20pf2e-vis-pack-meta small {
+  font-size: 10.5px;
+  color: #6d5c4c;
+}
+
+.t20pf2e-vis-pack-row select {
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid #c9b99d;
+  border-radius: 4px;
+  background: #fffdf8;
+  color: #2b1f17;
+  font-size: 11.5px;
+}
+
+.t20pf2e-vis-pack-toggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.t20pf2e-vis-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid #d5c7ab;
+  background: #efe5d3;
+}
+
+.t20pf2e-vis-btn {
+  width: auto !important;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.t20pf2e-vis-btn.is-secondary {
+  background: #f5ecdc;
+  border: 1px solid #c9b99d;
+  color: #4b2d18;
+}
+
+.t20pf2e-vis-btn.is-primary {
+  background: #7d1b1b;
+  border: 1px solid #591111;
+  color: #fff6e6;
+}
+
+.t20pf2e-hidden-formula {
+  font-style: italic;
+  opacity: 0.72;
+}
+
 
 
 

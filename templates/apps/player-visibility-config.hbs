@@ -1,0 +1,83 @@
+<div class="t20pf2e-vis-shell">
+  <div class="t20pf2e-vis-scroll">
+    {{!-- Seção 1: Rolagens de NPCs --}}
+    <section class="t20pf2e-vis-section">
+      <h3 class="t20pf2e-vis-title"><i class="fa-solid fa-dice-d20"></i> Rolagens de NPCs (Visão dos Jogadores)</h3>
+      <p class="t20pf2e-vis-hint">Define o quanto os jogadores conseguem ver nos cards de rolagem de ameaças e NPCs. O Mestre sempre vê todos os detalhes.</p>
+
+      <div class="t20pf2e-vis-field">
+        <label for="t20pf2e-vis-npc-roll">Detalhamento de Rolagens de NPCs</label>
+        <select id="t20pf2e-vis-npc-roll" name="npcRollDetail">
+          <option value="full" {{#if (eq config.npcRollDetail "full")}}selected{{/if}}>Completo — Mostrar pílulas de bônus, fórmula e dados</option>
+          <option value="hideModifiers" {{#if (eq config.npcRollDetail "hideModifiers")}}selected{{/if}}>Ocultar pílulas de bônus — Esconde os modificadores detalhados do módulo</option>
+          <option value="hideFormula" {{#if (eq config.npcRollDetail "hideFormula")}}selected{{/if}}>Ocultar bônus, fórmula e detalhamento — Exibe apenas o resultado total</option>
+        </select>
+      </div>
+
+      <label class="t20pf2e-vis-check">
+        <input type="checkbox" name="hideNpcRollOutcomes" {{#if config.hideNpcRollOutcomes}}checked{{/if}} />
+        <span>Ocultar banner de Acerto/Erro e Defesa em rolagens de NPCs para jogadores</span>
+      </label>
+    </section>
+
+    {{!-- Seção 2: Abas do Navegador --}}
+    <section class="t20pf2e-vis-section">
+      <h3 class="t20pf2e-vis-title"><i class="fa-solid fa-book-atlas"></i> Abas do Navegador de Compêndios</h3>
+      <p class="t20pf2e-vis-hint">Escolha quais categorias ficam visíveis para os jogadores no Navegador de Compêndios — Arton.</p>
+
+      <div class="t20pf2e-vis-cat-grid">
+        {{#each categories as |cat|}}
+          <label class="t20pf2e-vis-cat-item">
+            <input type="checkbox" name="cat_{{cat.id}}" {{#if cat.allowed}}checked{{/if}} />
+            <i class="{{cat.icon}}"></i>
+            <span>{{cat.label}}</span>
+          </label>
+        {{/each}}
+      </div>
+    </section>
+
+    {{!-- Seção 3: Permissões por Compêndio --}}
+    <section class="t20pf2e-vis-section">
+      <h3 class="t20pf2e-vis-title"><i class="fa-solid fa-lock"></i> Acesso e Propriedade por Compêndio</h3>
+      <p class="t20pf2e-vis-hint">Controle o nível de propriedade (Ownership) de cada compêndio para jogadores no Foundry e se ele aparece no buscador.</p>
+
+      <label class="t20pf2e-vis-check">
+        <input type="checkbox" name="respectPackOwnership" {{#if config.respectPackOwnership}}checked{{/if}} />
+        <span>Respeitar automaticamente a permissão (Ownership) configurada no Foundry para cada compêndio</span>
+      </label>
+
+      <div class="t20pf2e-vis-pack-table">
+        <div class="t20pf2e-vis-pack-head">
+          <span>Compêndio</span>
+          <span>Propriedade (Jogadores)</span>
+          <span class="is-center">No Buscador</span>
+        </div>
+        {{#each packs as |pk|}}
+          <div class="t20pf2e-vis-pack-row">
+            <div class="t20pf2e-vis-pack-meta">
+              <strong>{{pk.title}}</strong>
+              <small>{{pk.packageName}} · {{pk.docType}}</small>
+            </div>
+            <select name="pack_own_{{pk.collection}}">
+              {{#each ../ownershipChoices as |opt|}}
+                <option value="{{opt.value}}" {{#if (eq pk.ownership opt.value)}}selected{{/if}}>{{opt.label}}</option>
+              {{/each}}
+            </select>
+            <label class="t20pf2e-vis-pack-toggle">
+              <input type="checkbox" name="pack_allow_{{pk.collection}}" {{#if pk.allowedInBrowser}}checked{{/if}} />
+            </label>
+          </div>
+        {{/each}}
+      </div>
+    </section>
+  </div>
+
+  <footer class="t20pf2e-vis-footer">
+    <button type="button" class="t20pf2e-vis-btn is-secondary" data-action="resetDefaults">
+      <i class="fa-solid fa-rotate-left"></i> Restaurar Padrões
+    </button>
+    <button type="submit" class="t20pf2e-vis-btn is-primary">
+      <i class="fa-solid fa-floppy-disk"></i> Salvar Configurações
+    </button>
+  </footer>
+</div>

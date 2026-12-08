@@ -1,4 +1,9 @@
 import { COMBAT_EFFECTS_CATALOG } from "../data/combat-effects-catalog.js";
+import {
+  canPlayerAccessPack,
+  canPlayerViewCategory,
+  getPlayerVisibilityConfig
+} from "../features/player-visibility.js";
 
 /**
  * Unified, cached Compendium Indexer for Tormenta20 PF2e-style Browser.
@@ -65,6 +70,9 @@ export class T20CompendiumIndex {
   }
 
   static async _buildIndex() {
+    const visConfig = getPlayerVisibilityConfig();
+    const isGM = Boolean(game?.user?.isGM);
+
     const categories = {
       classes: [],
       racas: [],
@@ -74,21 +82,23 @@ export class T20CompendiumIndex {
       magias: [],
       equipamentos: [],
       ameacas: [],
-      efeitos: COMBAT_EFFECTS_CATALOG.map((fx) => ({
-        id: fx.id,
-        uuid: `t20fx:${fx.id}`,
-        docType: "EffectPreset",
-        category: "efeitos",
-        fxGroup: fx.group,
-        name: fx.name,
-        img: fx.img,
-        pack: "t20-compendios-completos.combate",
-        packLabel: "Ações, Manobras & Buffs",
-        sourceGroup: "T20 Completo",
-        preset: fx,
-        system: {},
-        subtitle: fx.subtitle
-      }))
+      efeitos: canPlayerViewCategory("efeitos", visConfig, { isGM })
+        ? COMBAT_EFFECTS_CATALOG.map((fx) => ({
+            id: fx.id,
+            uuid: `t20fx:${fx.id}`,
+            docType: "EffectPreset",
+            category: "efeitos",
+            fxGroup: fx.group,
+            name: fx.name,
+            img: fx.img,
+            pack: "t20-compendios-completos.combate",
+            packLabel: "Ações, Manobras & Buffs",
+            sourceGroup: "T20 Completo",
+            preset: fx,
+            system: {},
+            subtitle: fx.subtitle
+          }))
+        : []
     };
 
     // Sort packs by module priority so enriched packs win deduplication against base `tormenta20`
@@ -115,6 +125,8 @@ export class T20CompendiumIndex {
     for (const pack of packs) {
       if (PACK_BLACKLIST_CATEGORIES.has(pack.collection)) continue;
       if (!["Item", "JournalEntry", "Actor"].includes(pack.documentName)) continue;
+      if (!canPlayerAccessPack(pack, visConfig, { isGM })) continue;
+      if (pack.documentName === "Actor" && !canPlayerViewCategory("ameacas", visConfig, { isGM })) continue;
 
       const pkgName = pack.metadata.packageName;
       const sourceGroup = SOURCE_LABELS[pkgName] || pack.metadata.packageName;

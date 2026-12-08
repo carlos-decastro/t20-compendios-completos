@@ -2,6 +2,14 @@
 
 Todas as alterações notáveis deste módulo serão documentadas neste arquivo.
 
+## [0.5.0] — 2026-12-08
+
+### Adicionado
+- **Central de Visibilidade & Permissões dos Jogadores (`Configurar Visibilidade`)**:
+  - **Privacidade de Rolagens de NPCs**: o Mestre agora pode escolher se jogadores veem o detalhamento completo das rolagens de NPCs, ocultam as etiquetas de modificadores, ou ocultam bônus, fórmula e detalhamento dos dados (exibindo apenas o resultado total), além da opção de ocultar o banner de Acerto/Erro e Defesa em rolagens de NPCs.
+  - **Controle de Abas no Navegador de Compêndios**: permite definir quais categorias ficam visíveis para jogadores (*Ameaças* oculta por padrão para jogadores).
+  - **Propriedade (Ownership) e Acesso por Compêndio**: o Navegador agora respeita automaticamente a permissão configurada no Foundry (`pack.visible` / `ownership`) e permite ao Mestre ajustar a propriedade (`NONE` / `LIMITED` / `OBSERVER`) e a visibilidade no buscador diretamente pela central de configuração.
+
 ## [0.4.3] — 2026-11-13
 
 ### Corrigido

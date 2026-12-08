@@ -28,7 +28,12 @@
       "DarkvisionMonochromeName": "Visão no Escuro Monocromática",
       "DarkvisionMonochromeHint": "Exibe tokens com Visão no Escuro usando o modo monocromático nativo (sem escurecer tokens que não possuem visão no escuro).",
       "DefaultNormalSightRangeName": "Alcance Padrão de Visão Normal (m)",
-      "DefaultNormalSightRangeHint": "Alcance mínimo da visão normal em metros (0 = ilimitado sob iluminação; valores maiores limitam a distância de visão)."
+      "DefaultNormalSightRangeHint": "Alcance mínimo da visão normal em metros (0 = ilimitado sob iluminação; valores maiores limitam a distância de visão).",
+      "PlayerVisibilityName": "Visibilidade & Permissões dos Jogadores",
+      "PlayerVisibilityHint": "Configurações internas de visibilidade de rolagens de NPCs e acesso aos compêndios para jogadores.",
+      "PlayerVisibilityMenuName": "Visibilidade & Permissões dos Jogadores",
+      "PlayerVisibilityMenuLabel": "Configurar Visibilidade",
+      "PlayerVisibilityMenuHint": "Escolha o que os jogadores podem ver nas rolagens de NPCs (ocultar bônus/fórmulas) e configure quais compêndios e abas ficam acessíveis no Navegador."
     },
     "Tabs": {
       "Character": "Personagem",

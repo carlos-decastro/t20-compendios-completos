@@ -2,6 +2,7 @@ import { T20CompendiumIndex } from "./compendium-index.js";
 import { normalizeText } from "../automation/skill-parser.js";
 import { COMBAT_EFFECTS_CATALOG } from "../data/combat-effects-catalog.js";
 import { evaluatePowerStatus, extractActorSnapshot } from "../automation/power-prereq-evaluator.js";
+import { canPlayerViewCategory, getPlayerVisibilityConfig } from "../features/player-visibility.js";
 import {
   addStandardItemToActor,
   applyClassToActor,
@@ -121,9 +122,24 @@ export class CompendiumBrowserT20 extends HandlebarsApplicationMixin(Application
 
   async _prepareContext(_options) {
     const categories = await T20CompendiumIndex.getCategories();
-    const rawEntries = categories[this.activeCategory] || [];
+    const visConfig = getPlayerVisibilityConfig();
+    const isGM = Boolean(game?.user?.isGM);
 
-    const tabs = CATEGORY_TABS.map((t) => ({
+    const allowedTabs = CATEGORY_TABS.filter((t) => {
+      if (!canPlayerViewCategory(t.id, visConfig, { isGM })) return false;
+      if (!isGM && (categories[t.id] || []).length === 0) return false;
+      return true;
+    });
+
+    if (allowedTabs.length && !allowedTabs.some((t) => t.id === this.activeCategory)) {
+      this.activeCategory = allowedTabs[0].id;
+    }
+
+    const rawEntries = canPlayerViewCategory(this.activeCategory, visConfig, { isGM })
+      ? (categories[this.activeCategory] || [])
+      : [];
+
+    const tabs = allowedTabs.map((t) => ({
       ...t,
       count: (categories[t.id] || []).length,
       active: t.id === this.activeCategory
@@ -429,6 +445,7 @@ export class CompendiumBrowserT20 extends HandlebarsApplicationMixin(Application
   static _onSwitchTab(_ev, target) {
     const cat = target.dataset.category;
     if (!cat || cat === this.activeCategory) return;
+    if (!canPlayerViewCategory(cat, getPlayerVisibilityConfig(), { isGM: Boolean(game?.user?.isGM) })) return;
     this.activeCategory = cat;
     this.selectedUuid = null;
     this.slotContext = null;
